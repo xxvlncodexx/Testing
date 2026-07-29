@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#2193b0,#6dd5ed);
+    min-height:100vh;
+}
+
+/* Navbar */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    z-index:999;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#2196F3;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav a{
+    color:#333;
+    text-decoration:none;
+    font-weight:bold;
+    padding:10px 18px;
+    border-radius:30px;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+    background:#2196F3;
+    color:white;
+}
+
+/* Halaman */
+
+.page{
+    display:none;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:white;
+    padding:120px 20px;
+}
+
+.page.active{
+    display:flex;
+    animation:fade .5s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+p{
+    max-width:650px;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#2196F3;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.card{
+    margin-top:30px;
+    width:350px;
+    background:white;
+    color:#333;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h2{
+    color:#2196F3;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#555;
+    margin:10px 0;
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+
+<div class="logo">DemoWeb</div>
+
+<ul>
+<li><a href="#" class="menu active" onclick="showPage('home',this)">Beranda</a></li>
+<li><a href="#" class="menu" onclick="showPage('about',this)">Tentang</a></li>
+</ul>
+
+</nav>
+
+<!-- Beranda -->
+
+<div id="home" class="page active">
+
+<h1>Selamat Datang</h1>
+
+<p>
+Ini adalah website satu file HTML.
+CSS, JavaScript, dan navigasi semuanya berada dalam satu file.
+Cocok untuk menguji GitHub Pages dan Google Sites.
+</p>
+
+<button onclick="tes()">
+Klik Saya
+</button>
+
+</div>
+
+<!-- Tentang -->
+
+<div id="about" class="page">
+
+<h1>Tentang</h1>
+
+<div class="card">
+
+<h2>Demo Website</h2>
+
+<p>✅ HTML 1 File</p>
+
+<p>✅ CSS Internal</p>
+
+<p>✅ JavaScript</p>
+
+<p>✅ Navbar Dinamis</p>
+
+<p>✅ Animasi</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showPage(id,el){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll(".menu").forEach(menu=>{
+menu.classList.remove("active");
+});
+
+el.classList.add("active");
+
+}
+
+function tes(){
+
+alert("🎉 JavaScript Berhasil Berjalan!");
+
+}
+
+</script>
+
+</body>
+</html>
